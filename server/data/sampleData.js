@@ -34,3 +34,4 @@ Total Tasks: ${tasks.length} | Pending: ${pending} | Completed: ${completed} | I
 }
 // console.log(getStudentSummary(student, tasks));
 
+module.exports = { student, tasks };
