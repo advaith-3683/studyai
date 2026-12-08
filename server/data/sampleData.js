@@ -1,5 +1,5 @@
 const student = {
-    id: 1,
+    id: "student-001",
     name: "Advaith",
     email: "advaith@example.com",
     enrolledSubjects: ["JavaScript", "React", "Node.js"],
