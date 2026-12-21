@@ -1,0 +1,14 @@
+.header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #3b5bdb; color: white; }
+.header h1 { margin: 0; font-size: 24px; }
+.header nav span { margin-left: 16px; }
+.container { max-width: 600px; margin: 24px auto; padding: 0 16px; }
+.task-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.task-form input { flex: 1; min-width: 140px; padding: 8px; }
+.task-form select, .task-form button { padding: 8px; }
+.task-card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.task-card h3 { margin: 0 0 8px; }
+.task-card p { margin: 4px 0; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; color: white; font-size: 12px; text-transform: capitalize; }
+.badge-high { background: #e03131; }
+.badge-medium { background: #f08c00; }
+.badge-low { background: #2f9e44; }
