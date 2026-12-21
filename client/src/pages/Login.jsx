@@ -8,8 +8,9 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (email.trim() === "" || password === "") {
@@ -17,7 +18,9 @@ function Login() {
       return;
     }
 
-    const message = login({ email: email.trim(), password });
+    setLoading(true);
+    const message = await login({ email: email.trim(), password });
+    setLoading(false);
     if (message) {
       setError(message);
       return;
@@ -43,7 +46,9 @@ function Login() {
           onChange={(event) => setPassword(event.target.value)}
         />
         {error && <p className="error">{error}</p>}
-        <button type="submit">Login</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Logging in..." : "Login"}
+        </button>
       </form>
     </div>
   );

@@ -9,8 +9,9 @@ function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (name.trim() === "" || email.trim() === "" || password === "") {
@@ -23,7 +24,9 @@ function Register() {
       return;
     }
 
-    const message = register({ name: name.trim(), email: email.trim(), password });
+    setLoading(true);
+    const message = await register({ name: name.trim(), email: email.trim(), password });
+    setLoading(false);
     if (message) {
       setError(message);
       return;
@@ -55,7 +58,9 @@ function Register() {
           onChange={(event) => setPassword(event.target.value)}
         />
         {error && <p className="error">{error}</p>}
-        <button type="submit">Register</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Registering..." : "Register"}
+        </button>
       </form>
     </div>
   );

@@ -24,8 +24,9 @@ function EditTaskForm({ task, onDone }) {
   const [priority, setPriority] = useState(task.priority);
   const [status, setStatus] = useState(task.status);
   const [errors, setErrors] = useState({});
+  const [saving, setSaving] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const newErrors = validate({ title, subject });
@@ -34,8 +35,14 @@ function EditTaskForm({ task, onDone }) {
       return;
     }
 
-    updateTask(task.id, { title, subject, priority, status });
-    onDone();
+    setSaving(true);
+    try {
+      await updateTask(task.id, { title, subject, priority, status });
+      onDone();
+    } catch (error) {
+      setErrors({ form: error.message });
+      setSaving(false);
+    }
   };
 
   return (
@@ -62,8 +69,11 @@ function EditTaskForm({ task, onDone }) {
         <option value="completed">Completed</option>
       </select>
 
-      <button type="submit">Save</button>
+      <button type="submit" disabled={saving}>
+        {saving ? "Saving..." : "Save"}
+      </button>
       <button type="button" onClick={onDone}>Cancel</button>
+      {errors.form && <p className="error form-error">{errors.form}</p>}
     </form>
   );
 }

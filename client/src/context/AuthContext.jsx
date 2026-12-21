@@ -1,32 +1,33 @@
-import { createContext } from "react";
-import useLocalStorage from "../hooks/useLocalStorage";
+import { createContext, useState } from "react";
+import * as authService from "../services/authService";
 
 export const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useLocalStorage("user", null);
-  const [users, setUsers] = useLocalStorage("users", []);
+  const [user, setUser] = useState(() => authService.getCurrentUser());
 
-  const register = ({ name, email, password }) => {
-    const exists = users.find((u) => u.email === email);
-    if (exists) {
-      return "This email is already registered.";
+  const register = async (details) => {
+    try {
+      const newUser = await authService.register(details);
+      setUser(newUser);
+      return "";
+    } catch (error) {
+      return error.message;
     }
-    setUsers([...users, { name, email, password }]);
-    setUser({ name, email });
-    return "";
   };
 
-  const login = ({ email, password }) => {
-    const found = users.find((u) => u.email === email && u.password === password);
-    if (!found) {
-      return "Invalid email or password.";
+  const login = async (details) => {
+    try {
+      const loggedInUser = await authService.login(details);
+      setUser(loggedInUser);
+      return "";
+    } catch (error) {
+      return error.message;
     }
-    setUser({ name: found.name, email: found.email });
-    return "";
   };
 
   const logout = () => {
+    authService.logout();
     setUser(null);
   };
 

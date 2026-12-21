@@ -1,41 +1,46 @@
 import { createContext, useState } from "react";
-import useLocalStorage from "../hooks/useLocalStorage";
+import useFetch from "../hooks/useFetch";
+import * as taskService from "../services/taskService";
 
 export const TaskContext = createContext();
 
 export function TaskProvider({ children }) {
-  const [tasks, setTasks] = useLocalStorage("tasks", []);
+  const { data, loading, error, refetch } = useFetch(taskService.getTasks);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
 
-  const addTask = ({ title, subject, priority }) => {
-    const newTask = {
-      id: Date.now(),
-      title: title.trim(),
-      subject: subject.trim(),
-      priority,
-      status: "pending",
-    };
-    setTasks([...tasks, newTask]);
+  const tasks = data || [];
+
+  const addTask = async (newTask) => {
+    await taskService.createTask(newTask);
+    refetch();
   };
 
-  const updateTask = (id, updates) => {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id
-          ? { ...task, ...updates, title: updates.title.trim(), subject: updates.subject.trim() }
-          : task
-      )
-    );
+  const updateTask = async (id, updates) => {
+    await taskService.updateTask(id, updates);
+    refetch();
   };
 
-  const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
+  const deleteTask = async (id) => {
+    await taskService.deleteTask(id);
+    refetch();
   };
 
   return (
     <TaskContext.Provider
-      value={{ tasks, addTask, updateTask, deleteTask, filter, setFilter, search, setSearch }}
+      value={{
+        tasks,
+        loading: loading && data === null,
+        error,
+        refetch,
+        addTask,
+        updateTask,
+        deleteTask,
+        filter,
+        setFilter,
+        search,
+        setSearch,
+      }}
     >
       {children}
     </TaskContext.Provider>

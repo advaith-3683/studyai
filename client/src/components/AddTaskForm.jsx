@@ -23,8 +23,9 @@ function AddTaskForm() {
   const [subject, setSubject] = useState("");
   const [priority, setPriority] = useState("medium");
   const [errors, setErrors] = useState({});
+  const [saving, setSaving] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const newErrors = validate({ title, subject });
@@ -33,11 +34,16 @@ function AddTaskForm() {
       return;
     }
 
-    addTask({ title, subject, priority });
-
-    setTitle("");
-    setSubject("");
-    setPriority("medium");
+    setSaving(true);
+    try {
+      await addTask({ title, subject, priority });
+      setTitle("");
+      setSubject("");
+      setPriority("medium");
+    } catch (error) {
+      setErrors({ form: error.message });
+    }
+    setSaving(false);
   };
 
   return (
@@ -67,7 +73,10 @@ function AddTaskForm() {
         <option value="medium">Medium</option>
         <option value="low">Low</option>
       </select>
-      <button type="submit">Add Task</button>
+      <button type="submit" disabled={saving}>
+        {saving ? "Adding..." : "Add Task"}
+      </button>
+      {errors.form && <p className="error form-error">{errors.form}</p>}
     </form>
   );
 }

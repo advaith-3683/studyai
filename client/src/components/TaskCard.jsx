@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
 
 function TaskCard({ task }) {
@@ -14,4 +15,4 @@ function TaskCard({ task }) {
   );
 }
 
-export default TaskCard;
+export default memo(TaskCard);
