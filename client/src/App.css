@@ -12,3 +12,11 @@
 .badge-high { background: #e03131; }
 .badge-medium { background: #f08c00; }
 .badge-low { background: #2f9e44; }
+.field { flex: 1; min-width: 140px; display: flex; flex-direction: column; }
+.field input { width: 100%; box-sizing: border-box; }
+.error { color: #e03131; font-size: 13px; margin: 4px 0 0; }
+.search-bar { width: 100%; box-sizing: border-box; padding: 8px; margin-bottom: 12px; }
+.filter-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab { padding: 6px 12px; border: 1px solid #ccc; background: white; border-radius: 16px; cursor: pointer; }
+.tab.active { background: #3b5bdb; color: white; border-color: #3b5bdb; }
+.task-card button { margin-top: 8px; }

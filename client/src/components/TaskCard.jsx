@@ -1,5 +1,5 @@
 // TaskCard: shows one task (title, subject, priority badge, status)
-function TaskCard({ task }) {
+function TaskCard({ task, onEdit }) {
   const { title, subject, priority, status } = task;
 
   return (
@@ -9,6 +9,7 @@ function TaskCard({ task }) {
       {/* The class changes the badge color: high, medium or low */}
       <span className={`badge badge-${priority}`}>{priority}</span>
       <p>Status: {status}</p>
+      <button onClick={() => onEdit(task.id)}>Edit</button>
     </div>
   );
 }
