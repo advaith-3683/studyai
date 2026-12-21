@@ -1,6 +1,6 @@
 .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #3b5bdb; color: white; }
 .header h1 { margin: 0; font-size: 24px; }
-.header nav span { margin-left: 16px; }
+.header nav a, .header nav button { margin-left: 16px; color: white; text-decoration: none; background: none; border: none; font-size: 16px; cursor: pointer; padding: 0; }
 .container { max-width: 600px; margin: 24px auto; padding: 0 16px; }
 .task-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .task-form input { flex: 1; min-width: 140px; padding: 8px; }
@@ -20,3 +20,6 @@
 .tab { padding: 6px 12px; border: 1px solid #ccc; background: white; border-radius: 16px; cursor: pointer; }
 .tab.active { background: #3b5bdb; color: white; border-color: #3b5bdb; }
 .task-card button { margin-top: 8px; }
+.auth-form { display: flex; flex-direction: column; gap: 10px; max-width: 320px; }
+.auth-form input, .auth-form button { padding: 8px; }
+.task-card a { display: inline-block; margin-top: 8px; }

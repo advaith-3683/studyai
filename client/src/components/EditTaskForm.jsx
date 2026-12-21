@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { TaskContext } from "../context/TaskContext";
 
-// Checks the form values and returns an object of error messages
 function validate({ title, subject }) {
   const errors = {};
 
@@ -17,9 +17,8 @@ function validate({ title, subject }) {
   return errors;
 }
 
-// EditTaskForm: form to update an existing task
-function EditTaskForm({ task, onSave, onCancel }) {
-  // Start with the current values of the task
+function EditTaskForm({ task, onDone }) {
+  const { updateTask } = useContext(TaskContext);
   const [title, setTitle] = useState(task.title);
   const [subject, setSubject] = useState(task.subject);
   const [priority, setPriority] = useState(task.priority);
@@ -35,7 +34,8 @@ function EditTaskForm({ task, onSave, onCancel }) {
       return;
     }
 
-    onSave(task.id, { title, subject, priority, status });
+    updateTask(task.id, { title, subject, priority, status });
+    onDone();
   };
 
   return (
@@ -63,7 +63,7 @@ function EditTaskForm({ task, onSave, onCancel }) {
       </select>
 
       <button type="submit">Save</button>
-      <button type="button" onClick={onCancel}>Cancel</button>
+      <button type="button" onClick={onDone}>Cancel</button>
     </form>
   );
 }

@@ -1,4 +1,6 @@
-// FilterTabs: buttons to show All, Pending, In-Progress or Completed tasks
+import { useContext } from "react";
+import { TaskContext } from "../context/TaskContext";
+
 const tabs = [
   { label: "All", value: "all" },
   { label: "Pending", value: "pending" },
@@ -6,14 +8,16 @@ const tabs = [
   { label: "Completed", value: "completed" },
 ];
 
-function FilterTabs({ filter, onFilterChange }) {
+function FilterTabs() {
+  const { filter, setFilter } = useContext(TaskContext);
+
   return (
     <div className="filter-tabs">
       {tabs.map((tab) => (
         <button
           key={tab.value}
           className={filter === tab.value ? "tab active" : "tab"}
-          onClick={() => onFilterChange(tab.value)}
+          onClick={() => setFilter(tab.value)}
         >
           {tab.label}
         </button>

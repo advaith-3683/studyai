@@ -1,18 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { TaskContext } from "../context/TaskContext";
 
-// SearchBar: waits until the user stops typing, then sends the text up
-function SearchBar({ onSearch }) {
+function SearchBar() {
+  const { setSearch } = useContext(TaskContext);
   const [text, setText] = useState("");
 
-  // Debounce: run 300ms after the last keystroke
   useEffect(() => {
     const timer = setTimeout(() => {
-      onSearch(text);
+      setSearch(text);
     }, 300);
 
-    // Cleanup: cancel the old timer when the text changes again
     return () => clearTimeout(timer);
-  }, [text, onSearch]);
+  }, [text, setSearch]);
 
   return (
     <input
